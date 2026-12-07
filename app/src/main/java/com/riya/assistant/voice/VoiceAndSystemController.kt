@@ -302,7 +302,7 @@ class VoiceAndSystemController(
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
             if (Build.VERSION.SDK_INT >= 33 && languageTag.lowercase().startsWith("te")) {
-                putExtra(RecognizerIntent.EXTRA_ADDITIONAL_LANGUAGES, arrayOf("en-IN"))
+                putExtra("android.speech.extra.ADDITIONAL_LANGUAGES", arrayOf("en-IN"))
             }
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
