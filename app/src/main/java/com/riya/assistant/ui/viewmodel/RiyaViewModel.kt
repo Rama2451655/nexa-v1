@@ -136,7 +136,7 @@ class RiyaViewModel(app: Application) : AndroidViewModel(app) {
         },
         onAssistantTranscript = { tx ->
             viewModelScope.launch(safeHandler) {
-                db.chatDao().insert(ChatMessageEntity("riya", tx, "Gemini Live (Real-Time)"))
+                db.chatDao().insert(ChatMessageEntity(sender = "riya", text = tx, engineUsed = "Gemini Live (Real-Time)"))
             }
         },
         onSessionClosed = {
@@ -427,8 +427,8 @@ class RiyaViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 viewModelScope.launch(safeHandler) {
                     val greeting = NexaLanguage.greeting(curSettings.languageTag)
-                    db.chatDao().insert(ChatMessageEntity("user", exact, "Wake Word"))
-                    db.chatDao().insert(ChatMessageEntity("riya", greeting, "Nexa Wake"))
+                    db.chatDao().insert(ChatMessageEntity(sender = "user", text = exact, engineUsed = "Wake Word"))
+                    db.chatDao().insert(ChatMessageEntity(sender = "riya", text = greeting, engineUsed = "Nexa Wake"))
                     val apiKey = settingsStore.getDecryptedApiKey()
                     if (apiKey.isNotBlank() && curSettings.engineMode == AiEngineMode.GEMINI_LIVE) {
                         startRealTimeConversation()
@@ -1069,15 +1069,15 @@ class RiyaViewModel(app: Application) : AndroidViewModel(app) {
                     val res = controller.placeDirectOrDialCall(proposal.recipient.orEmpty())
                     db.chatDao().insert(
                         ChatMessageEntity(
-                            "riya",
-                            if (res == VoiceAndSystemController.CallLaunchResult.DIRECT_CALL_STARTED) "Calling ${proposal.recipient}." else "Dialer opened.",
-                            "Call Guard"
+                            sender = "riya",
+                            text = if (res == VoiceAndSystemController.CallLaunchResult.DIRECT_CALL_STARTED) "Calling ${proposal.recipient}." else "Dialer opened.",
+                            engineUsed = "Call Guard"
                         )
                     )
                 }
                 ActionKind.WHATSAPP_MESSAGE, ActionKind.WHATSAPP_CALL -> {
                     val ok = controller.launchWhatsAppMessageOrChat(proposal.recipient.orEmpty(), proposal.messageBody)
-                    db.chatDao().insert(ChatMessageEntity("riya", if (ok) "WhatsApp opened." else "WhatsApp could not be opened.", "WhatsApp Guard"))
+                    db.chatDao().insert(ChatMessageEntity(sender = "riya", text = if (ok) "WhatsApp opened." else "WhatsApp could not be opened.", engineUsed = "WhatsApp Guard"))
                 }
                 ActionKind.UPI_PAYMENT -> {
                     val ok = controller.launchUpiChooser(
@@ -1087,9 +1087,9 @@ class RiyaViewModel(app: Application) : AndroidViewModel(app) {
                     )
                     db.chatDao().insert(
                         ChatMessageEntity(
-                            "riya",
-                            if (ok) "Payment app opened. Please authorize manually with your UPI PIN." else "UPI launch failed.",
-                            "UPI Guard"
+                            sender = "riya",
+                            text = if (ok) "Payment app opened. Please authorize manually with your UPI PIN." else "UPI launch failed.",
+                            engineUsed = "UPI Guard"
                         )
                     )
                 }
@@ -1100,7 +1100,7 @@ class RiyaViewModel(app: Application) : AndroidViewModel(app) {
     fun cancelPendingAction() {
         _pendingAction.value = null
         viewModelScope.launch(safeHandler) {
-            db.chatDao().insert(ChatMessageEntity("riya", "Action cancelled.", "Safety Guard"))
+            db.chatDao().insert(ChatMessageEntity(sender = "riya", text = "Action cancelled.", engineUsed = "Safety Guard"))
         }
     }
 
