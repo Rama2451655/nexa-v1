@@ -679,13 +679,13 @@ private fun DashboardScreen(
 
         Spacer(Modifier.height(6.dp))
 
+        val chipColors = FilterChipDefaults.filterChipColors(
+            containerColor = Color(0xFF0E162B),
+            labelColor = TextPrimary,
+            selectedContainerColor = NeonCyan.copy(alpha = 0.22f),
+            selectedLabelColor = NeonCyan
+        )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val chipColors = FilterChipDefaults.filterChipColors(
-                containerColor = Color(0xFF0E162B),
-                labelColor = TextPrimary,
-                selectedContainerColor = NeonCyan.copy(alpha = 0.22f),
-                selectedLabelColor = NeonCyan
-            )
             item { FilterChip(selected = false, onClick = onTriggerPopup, colors = chipColors, label = { Text("Pop-Up Dock") }) }
             item { FilterChip(selected = false, onClick = { onSendText("weather") }, colors = chipColors, label = { Text("Weather") }) }
             item { FilterChip(selected = false, onClick = { onSendText("battery") }, colors = chipColors, label = { Text("Battery") }) }
@@ -1006,13 +1006,13 @@ private fun FeatureDirectoryScreen(
             shape = RoundedCornerShape(16.dp)
         )
         Spacer(Modifier.height(8.dp))
+        val chipColors = FilterChipDefaults.filterChipColors(
+            containerColor = Color(0xFF0E162B),
+            labelColor = TextPrimary,
+            selectedContainerColor = NeonViolet.copy(alpha = 0.35f),
+            selectedLabelColor = NeonCyan
+        )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val chipColors = FilterChipDefaults.filterChipColors(
-                containerColor = Color(0xFF0E162B),
-                labelColor = TextPrimary,
-                selectedContainerColor = NeonViolet.copy(alpha = 0.35f),
-                selectedLabelColor = NeonCyan
-            )
             item { FilterChip(selected = selectedCategory == null, onClick = { selectedCategory = null }, colors = chipColors, label = { Text("All") }) }
             items(FeatureCategory.entries) { cat ->
                 FilterChip(selected = selectedCategory == cat, onClick = { selectedCategory = if (selectedCategory == cat) null else cat }, colors = chipColors, label = { Text(cat.label) })
