@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Scaled so wing tips stay inside the adaptive-icon safe zone (round masks no longer clip them) -->
+    <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="54" android:pivotY="54">
+
+    <!-- Central luminous energy core -->
+    <path android:pathData="M54,39 A15,15 0 1,1 53.99,39 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="49"
+                android:centerY="49"
+                android:gradientRadius="18"
+                android:startColor="#E8FFFF"
+                android:centerColor="#00E5FF"
+                android:endColor="#9D4EDD" />
+        </aapt:attr>
+    </path>
+
+    <!-- Left winged parrot soaring toward center -->
+    <group android:translateX="29" android:translateY="54" android:rotation="-22">
+        <!-- Upper wing -->
+        <path
+            android:pathData="M2,-2 C-6,-15 -18,-18 -24,-12 C-16,-7 -8,-2 2,0 Z"
+            android:fillColor="#00E5FF" />
+        <!-- Lower wing -->
+        <path
+            android:pathData="M2,1 C-6,12 -16,15 -21,10 C-14,6 -7,3 2,2 Z"
+            android:fillColor="#3D7EFF" />
+        <!-- Tail feathers -->
+        <path
+            android:pathData="M-5,2 L-19,6 L-17,9 L-4,4 Z"
+            android:fillColor="#C77DFF" />
+        <!-- Body & head with crest -->
+        <path
+            android:pathData="M-6,-2 C0,-6 8,-5 13,-1 C15,1 14,3 11,4 C6,5 0,4 -6,2 Z"
+            android:fillColor="#E0FFFF" />
+        <path android:pathData="M8.7,-1 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 Z" android:fillColor="#04060D" />
+    </group>
+
+    <!-- Right winged parrot soaring toward center -->
+    <group android:translateX="79" android:translateY="54" android:rotation="22" android:scaleX="-1">
+        <!-- Upper wing -->
+        <path
+            android:pathData="M2,-2 C-6,-15 -18,-18 -24,-12 C-16,-7 -8,-2 2,0 Z"
+            android:fillColor="#C77DFF" />
+        <!-- Lower wing -->
+        <path
+            android:pathData="M2,1 C-6,12 -16,15 -21,10 C-14,6 -7,3 2,2 Z"
+            android:fillColor="#9D4EDD" />
+        <!-- Tail feathers -->
+        <path
+            android:pathData="M-5,2 L-19,6 L-17,9 L-4,4 Z"
+            android:fillColor="#00E5FF" />
+        <!-- Body & head -->
+        <path
+            android:pathData="M-6,-2 C0,-6 8,-5 13,-1 C15,1 14,3 11,4 C6,5 0,4 -6,2 Z"
+            android:fillColor="#F3E5FF" />
+        <path android:pathData="M8.7,-1 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0 Z" android:fillColor="#04060D" />
+    </group>
+
+    <!-- Top perched/soaring accent parrot -->
+    <group android:translateX="54" android:translateY="26" android:rotation="88" android:scaleX="0.72" android:scaleY="0.72">
+        <path
+            android:pathData="M2,-2 C-6,-15 -18,-18 -24,-12 C-16,-7 -8,-2 2,0 Z"
+            android:fillColor="#00E5FF" />
+        <path
+            android:pathData="M2,1 C-6,12 -16,15 -21,10 C-14,6 -7,3 2,2 Z"
+            android:fillColor="#C77DFF" />
+        <path
+            android:pathData="M-6,-2 C0,-6 8,-5 13,-1 C15,1 14,3 11,4 C6,5 0,4 -6,2 Z"
+            android:fillColor="#FFFFFF" />
+    </group>
+    </group>
+</vector>
